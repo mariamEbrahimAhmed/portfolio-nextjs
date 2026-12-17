@@ -86,6 +86,10 @@
     "linkedin": "LinkedIn",
     "youtube": "YouTube"
   },
+  "ThemeToggle": {
+    "toLight": "التبديل إلى الوضع الفاتح",
+    "toDark": "التبديل إلى الوضع الداكن"
+  },
   "LocaleSwitcher": {
     "label": "اللغة",
     "en": "English",

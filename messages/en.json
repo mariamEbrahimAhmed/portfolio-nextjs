@@ -86,6 +86,10 @@
     "linkedin": "LinkedIn",
     "youtube": "YouTube"
   },
+  "ThemeToggle": {
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
+  },
   "LocaleSwitcher": {
     "label": "Language",
     "en": "English",
