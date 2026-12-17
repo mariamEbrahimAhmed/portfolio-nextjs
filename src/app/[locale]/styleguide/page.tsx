@@ -4,12 +4,13 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import LocaleSwitcher from "@/components/controls/LocaleSwitcher";
 import SoundToggle from "@/components/controls/SoundToggle";
+import ProjectCard from "@/components/cards/ProjectCard";
 import ThemeToggle from "@/components/controls/ThemeToggle";
 import Badge from "@/components/ui/Badge";
 import StickerButton from "@/components/ui/StickerButton";
 import StickerCard from "@/components/ui/StickerCard";
 import { routing } from "@/i18n/routing";
-import { heroBadges, siteLinks, toolbox, toolboxMore } from "@/lib/site";
+import { heroBadges, projects, siteLinks, toolbox, toolboxMore } from "@/lib/site";
 import Section from "./Section";
 
 // Dev-only page that shows every component, to build and check them against the design.
@@ -39,12 +40,13 @@ export default async function StyleguidePage({ params }: PageProps<"/[locale]/st
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const [header, contact, hero, toolboxT, how] = await Promise.all([
+  const [header, contact, hero, toolboxT, how, projectsT] = await Promise.all([
     getTranslations("Header"),
     getTranslations("Contact"),
     getTranslations("Hero"),
     getTranslations("Toolbox"),
     getTranslations("HowIWork"),
+    getTranslations("Projects"),
   ]);
 
 
@@ -110,6 +112,23 @@ export default async function StyleguidePage({ params }: PageProps<"/[locale]/st
         <StickerCard as="figure" shape="avatar" tiltDeg={-3} className="w-48">
           <p data-testid="card-avatar">{hero("avatarCaption")}</p>
         </StickerCard>
+      </Section>
+
+      <Section id="project-cards" title="Project cards">
+        {/* same grid as the design's "Stuff I shipped" section */}
+        <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(420px,1fr))] gap-8">
+          {projects.map(({ key, color, tilt }) => (
+            <ProjectCard
+              key={key}
+              title={projectsT(`items.${key}.title`)}
+              subtitle={projectsT(`items.${key}.subtitle`)}
+              description={projectsT(`items.${key}.description`)}
+              outcome={projectsT(`items.${key}.outcome`)}
+              color={color}
+              tiltDeg={tilt}
+            />
+          ))}
+        </div>
       </Section>
 
       <Section id="colors" title="Colors">
