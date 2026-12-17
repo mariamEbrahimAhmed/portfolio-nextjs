@@ -10,6 +10,7 @@ Personal portfolio built with **Next.js 16 (App Router)**, TypeScript, Tailwind 
 - `npm run build`: production build (run it before pushing; it type-checks too)
 - `npm run lint`: ESLint
 - `npm start`: serve the production build
+- `/en/styleguide` (dev only, 404 in production): every component in light/dark and en/ar, used to build and check components against the design
 
 ## Git workflow (strict)
 
@@ -57,6 +58,7 @@ Design source: the "Mariam portfolio designs" canvas, artboards **2 · Sticker n
 - Theme: `next-themes` (`class` strategy, follows the OS by default). Use `dark:` variants only if a token can't cover it.
 - Icons: add each icon as a named component in `src/components/icons/index.tsx`, built on the shared `Icon` wrapper (`currentColor`, `aria-hidden`). Never paste raw `<svg>` into a component. Images and illustrations (like the avatar) go in `public/images/`.
 - Sound: spread `usePop()` from `@/components/providers/SoundProvider` on clickable stickers; `SoundToggle` mutes.
+- New components: add them to the styleguide page (`src/app/[locale]/styleguide`) and check them there in light/dark and en/ar against the design values before opening the PR.
 - Links and the toolbox and project lists live in `src/lib/site.ts`. Every visible text goes in `messages/*.json`.
 
 ## Next.js best practices
