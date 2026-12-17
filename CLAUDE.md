@@ -84,7 +84,7 @@ Design source: the "Mariam portfolio designs" canvas, artboards **2 · Sticker n
 - Keep `proxy.ts` lightweight (redirects, rewrites, headers). No heavy logic or data fetching there.
 
 ### Performance and assets
-- Images: always `next/image` with `width`/`height` (or `fill` + `sizes`). Add `priority` only to the above-the-fold hero image.
+- Images: always `next/image` with `width`/`height` (or `fill` + `sizes`). `priority` is deprecated in Next 16: use `loading="eager"` for above-the-fold images, and `preload` only for a known LCP image. SVGs are served unoptimized automatically.
 - Fonts: `next/font` only (no `<link>` to Google Fonts).
 - Links: `Link` from `@/i18n/navigation` for internal navigation (prefetching).
 - Lazy-load heavy client-only parts (e.g. Three.js, animations) with `next/dynamic`.

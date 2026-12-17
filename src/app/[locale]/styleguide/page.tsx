@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import LocaleSwitcher from "@/components/controls/LocaleSwitcher";
 import SoundToggle from "@/components/controls/SoundToggle";
+import AvatarCard from "@/components/cards/AvatarCard";
 import ProjectCard from "@/components/cards/ProjectCard";
 import ThemeToggle from "@/components/controls/ThemeToggle";
 import Badge from "@/components/ui/Badge";
@@ -112,6 +113,10 @@ export default async function StyleguidePage({ params }: PageProps<"/[locale]/st
         <StickerCard as="figure" shape="avatar" tiltDeg={-3} className="w-48">
           <p data-testid="card-avatar">{hero("avatarCaption")}</p>
         </StickerCard>
+      </Section>
+
+      <Section id="avatar-card" title="Avatar card">
+        <AvatarCard alt={hero("avatarAlt")} caption={hero("avatarCaption")} />
       </Section>
 
       <Section id="project-cards" title="Project cards">
