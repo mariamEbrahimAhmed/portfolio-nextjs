@@ -27,6 +27,7 @@ src/
   app/[locale]/      all routes live under the locale segment (layout.tsx = root layout)
   components/
     controls/        ThemeToggle, SoundToggle, LocaleSwitcher
+    icons/           shared SVG icon components (Icon wrapper + named icons)
     providers/       ThemeProvider, SoundProvider
   lib/               fonts.ts, site.ts (links, toolbox, projects)
   i18n/
@@ -54,6 +55,7 @@ Design source: the "Mariam portfolio designs" canvas, artboards **2 · Sticker n
 - Stickers (cards, chips, buttons) keep the same colors in both themes. Their text and borders always use `sticker-ink`. Only the page (`paper`, `ink`, shadow color, links, inverse chip) changes in dark mode.
 - Fonts: `font-display` (Shantell Sans, Baloo Bhaijaan 2 for Arabic) for headings, logo and card titles; `font-sans` (Inter, IBM Plex Sans Arabic) for body. Defined in `src/lib/fonts.ts`.
 - Theme: `next-themes` (`class` strategy, follows the OS by default). Use `dark:` variants only if a token can't cover it.
+- Icons: add each icon as a named component in `src/components/icons/index.tsx`, built on the shared `Icon` wrapper (`currentColor`, `aria-hidden`). Never paste raw `<svg>` into a component. Images and illustrations (like the avatar) go in `public/images/`.
 - Sound: spread `usePop()` from `@/components/providers/SoundProvider` on clickable stickers; `SoundToggle` mutes.
 - Links and the toolbox and project lists live in `src/lib/site.ts`. Every visible text goes in `messages/*.json`.
 
