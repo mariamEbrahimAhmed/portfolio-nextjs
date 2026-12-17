@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { SoundProvider } from "@/components/providers/SoundProvider";
 import ThemeProvider from "@/components/providers/ThemeProvider";
 import { getDirection, routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
@@ -40,7 +41,9 @@ export default async function LocaleLayout({
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <SoundProvider>{children}</SoundProvider>
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>

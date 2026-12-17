@@ -2,6 +2,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import LocaleSwitcher from "@/components/controls/LocaleSwitcher";
+import SoundToggle from "@/components/controls/SoundToggle";
 import ThemeToggle from "@/components/controls/ThemeToggle";
 import { routing } from "@/i18n/routing";
 
@@ -19,6 +20,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <main className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col gap-8 px-6 py-7">
       <div className="flex flex-wrap items-center gap-3">
         <ThemeToggle className={controlClass} />
+        <SoundToggle className={controlClass} />
         <LocaleSwitcher />
       </div>
       <h1 className="font-display text-5xl font-extrabold leading-tight">
