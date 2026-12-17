@@ -25,7 +25,10 @@ Personal portfolio built with **Next.js 16 (App Router)**, TypeScript, Tailwind 
 messages/            en.json, ar.json (translation keys must match across files)
 src/
   app/[locale]/      all routes live under the locale segment (layout.tsx = root layout)
-  components/        shared UI components
+  components/
+    controls/        ThemeToggle, SoundToggle, LocaleSwitcher
+    providers/       ThemeProvider, SoundProvider
+  lib/               fonts.ts, site.ts (links, toolbox, projects)
   i18n/
     routing.ts       locales, default locale, RTL helper (getDirection)
     navigation.ts    locale-aware Link / useRouter / usePathname / redirect
@@ -42,6 +45,17 @@ src/
 - Every page/layout under `[locale]` calls `setRequestLocale(locale)` so it stays statically rendered.
 - Arabic is RTL. Use logical Tailwind utilities (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`) instead of `ml/mr/pl/pr/left/right`. Flip direction-specific icons with `rtl:rotate-180` or `rtl:` variants.
 - Add a new locale: update `routing.ts` (and `rtlLocales` if needed), then add `messages/<locale>.json`.
+
+## Design system ("Sticker notebook")
+
+Design source: the "Mariam portfolio designs" canvas, artboards **2 · Sticker notebook** (light) and **2b** (dark).
+
+- All colors, radii and shadows are tokens in `src/app/globals.css`. **Never hard-code hex values in components.** Use the Tailwind utilities: `bg-paper`, `text-ink`, `bg-mint` / `bg-pink` / `bg-butter` / `bg-sky` / `bg-sun`, `bg-sticker-paper`, `text-sticker-ink`, `border-sticker-ink`, `bg-inverse text-inverse-ink`, `rounded-chip|button|step|card|panel|avatar`, `shadow-sticker-sm|sticker|sticker-md|sticker-lg`.
+- Stickers (cards, chips, buttons) keep the same colors in both themes. Their text and borders always use `sticker-ink`. Only the page (`paper`, `ink`, shadow color, links, inverse chip) changes in dark mode.
+- Fonts: `font-display` (Shantell Sans, Baloo Bhaijaan 2 for Arabic) for headings, logo and card titles; `font-sans` (Inter, IBM Plex Sans Arabic) for body. Defined in `src/lib/fonts.ts`.
+- Theme: `next-themes` (`class` strategy, follows the OS by default). Use `dark:` variants only if a token can't cover it.
+- Sound: spread `usePop()` from `@/components/providers/SoundProvider` on clickable stickers; `SoundToggle` mutes.
+- Links and the toolbox and project lists live in `src/lib/site.ts`. Every visible text goes in `messages/*.json`.
 
 ## Next.js best practices
 
