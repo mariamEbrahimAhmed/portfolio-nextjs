@@ -54,3 +54,6 @@ export const projects: { key: "careteam" | "healthSync" | "medicalPod" | "suppor
   { key: "medicalPod", color: "butter", tilt: -0.8 },
   { key: "supportChat", color: "sky", tilt: 1 },
 ];
+
+// "How I work with AI" steps, in order: text from messages (HowIWork.steps.<key>)
+export const howSteps = ["plan", "rules", "delegate", "review"] as const;
