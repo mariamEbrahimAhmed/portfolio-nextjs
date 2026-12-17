@@ -90,6 +90,10 @@
     "toLight": "التبديل إلى الوضع الفاتح",
     "toDark": "التبديل إلى الوضع الداكن"
   },
+  "SoundToggle": {
+    "turnOn": "تشغيل الأصوات",
+    "turnOff": "إيقاف الأصوات"
+  },
   "LocaleSwitcher": {
     "label": "اللغة",
     "en": "English",
