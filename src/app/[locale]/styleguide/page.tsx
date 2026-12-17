@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import LocaleSwitcher from "@/components/controls/LocaleSwitcher";
 import SoundToggle from "@/components/controls/SoundToggle";
 import ThemeToggle from "@/components/controls/ThemeToggle";
+import StickerButton from "@/components/ui/StickerButton";
 import { routing } from "@/i18n/routing";
+import { siteLinks } from "@/lib/site";
 import Section from "./Section";
 
 // Dev-only page that shows every component, to build and check them against the design.
@@ -35,18 +37,39 @@ export default async function StyleguidePage({ params }: PageProps<"/[locale]/st
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const [header, contact] = await Promise.all([getTranslations("Header"), getTranslations("Contact")]);
 
-  const controlClass =
-    "rounded-chip border-[2.5px] border-sticker-ink bg-sticker-paper p-2 text-sticker-ink shadow-sticker-sm";
 
   return (
     <main className="mx-auto flex w-full max-w-[1120px] flex-col gap-12 px-6 py-10">
       <h1 className="font-display text-4xl font-extrabold">Styleguide</h1>
 
       <Section id="controls" title="Controls">
-        <ThemeToggle className={controlClass} />
-        <SoundToggle className={controlClass} />
+        <ThemeToggle />
+        <SoundToggle />
         <LocaleSwitcher />
+      </Section>
+
+      <Section id="buttons" title="Buttons">
+        <div data-testid="buttons-nav" className="flex flex-wrap gap-3">
+          <StickerButton href="#work">{header("nav.work")}</StickerButton>
+          <StickerButton href="#stack">{header("nav.stack")}</StickerButton>
+          <StickerButton href="#how">{header("nav.how")}</StickerButton>
+          <StickerButton href={siteLinks.cv} color="sun">
+            {header("nav.cv")}
+          </StickerButton>
+        </div>
+        <div data-testid="buttons-contact" className="flex flex-wrap gap-3">
+          <StickerButton href={siteLinks.email} size="md" color="sun">
+            {contact("email")}
+          </StickerButton>
+          <StickerButton href={siteLinks.linkedin} size="md">
+            {contact("linkedin")}
+          </StickerButton>
+          <StickerButton href={siteLinks.youtube} size="md">
+            {contact("youtube")}
+          </StickerButton>
+        </div>
       </Section>
 
       <Section id="colors" title="Colors">

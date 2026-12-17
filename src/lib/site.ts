@@ -1,3 +1,5 @@
+import type { StickerColor } from "./sticker";
+
 // Links and non-translated data used across the site.
 export const siteLinks = {
   cv: "https://shorturl.at/471iU",
@@ -6,7 +8,6 @@ export const siteLinks = {
   youtube: "https://www.youtube.com/@MariamIbrahemAhmed",
 } as const;
 
-export type StickerColor = "mint" | "pink" | "butter" | "sky" | "white" | "inverse";
 
 // Tool names are proper nouns, so they are not translated.
 // tilt = rotation in degrees, as in the design.

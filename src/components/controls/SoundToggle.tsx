@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { SpeakerOffIcon, SpeakerOnIcon } from "@/components/icons";
 import { useSound } from "@/components/providers/SoundProvider";
+import StickerButton from "@/components/ui/StickerButton";
 
 // Small speaker button to turn sounds on/off
 export default function SoundToggle({ className }: { className?: string }) {
@@ -10,8 +11,8 @@ export default function SoundToggle({ className }: { className?: string }) {
   const { muted, toggle } = useSound();
 
   return (
-    <button
-      type="button"
+    <StickerButton
+      size="icon"
       onClick={toggle}
       aria-label={muted ? t("turnOn") : t("turnOff")}
       aria-pressed={!muted}
@@ -22,6 +23,6 @@ export default function SoundToggle({ className }: { className?: string }) {
       ) : (
         <SpeakerOnIcon />
       )}
-    </button>
+    </StickerButton>
   );
 }

@@ -93,17 +93,20 @@ html[lang="ar"] {
   --body-stack: var(--font-plex-arabic), var(--font-inter), system-ui, sans-serif;
 }
 
-body {
-  background-color: var(--paper);
-  background-image: radial-gradient(var(--paper-dot) 1.2px, transparent 1.2px);
-  background-size: 22px 22px;
-  color: var(--ink);
-  font-family: var(--body-stack);
-}
+/* Base element styles live in the base layer, so component utilities always override them */
+@layer base {
+  body {
+    background-color: var(--paper);
+    background-image: radial-gradient(var(--paper-dot) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: var(--body-stack);
+  }
 
-a {
-  color: var(--link);
-}
-a:hover {
-  color: var(--link-hover);
+  a {
+    color: var(--link);
+  }
+  a:hover {
+    color: var(--link-hover);
+  }
 }

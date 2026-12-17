@@ -13,14 +13,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale);
 
   const t = await getTranslations("Hero");
-  const controlClass =
-    "rounded-chip border-[2.5px] border-sticker-ink bg-sticker-paper p-2 text-sticker-ink shadow-sticker-sm";
 
   return (
     <main className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col gap-8 px-6 py-7">
       <div className="flex flex-wrap items-center gap-3">
-        <ThemeToggle className={controlClass} />
-        <SoundToggle className={controlClass} />
+        <ThemeToggle />
+        <SoundToggle />
         <LocaleSwitcher />
       </div>
       <h1 className="font-display text-5xl font-extrabold leading-tight">
