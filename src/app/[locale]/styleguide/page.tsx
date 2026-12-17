@@ -7,6 +7,7 @@ import SoundToggle from "@/components/controls/SoundToggle";
 import ThemeToggle from "@/components/controls/ThemeToggle";
 import Badge from "@/components/ui/Badge";
 import StickerButton from "@/components/ui/StickerButton";
+import StickerCard from "@/components/ui/StickerCard";
 import { routing } from "@/i18n/routing";
 import { heroBadges, siteLinks, toolbox, toolboxMore } from "@/lib/site";
 import Section from "./Section";
@@ -38,11 +39,12 @@ export default async function StyleguidePage({ params }: PageProps<"/[locale]/st
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const [header, contact, hero, toolboxT] = await Promise.all([
+  const [header, contact, hero, toolboxT, how] = await Promise.all([
     getTranslations("Header"),
     getTranslations("Contact"),
     getTranslations("Hero"),
     getTranslations("Toolbox"),
+    getTranslations("HowIWork"),
   ]);
 
 
@@ -96,6 +98,18 @@ export default async function StyleguidePage({ params }: PageProps<"/[locale]/st
             {toolboxT("more")}
           </Badge>
         </div>
+      </Section>
+
+      <Section id="cards" title="Sticker card (base)">
+        <StickerCard as="article" color="mint" tiltDeg={-1.5} liftOnHover className="w-72">
+          <p data-testid="card-card">{how("steps.plan.text")}</p>
+        </StickerCard>
+        <StickerCard className="w-72" shape="panel">
+          <p data-testid="card-panel">{how("description")}</p>
+        </StickerCard>
+        <StickerCard as="figure" shape="avatar" tiltDeg={-3} className="w-48">
+          <p data-testid="card-avatar">{hero("avatarCaption")}</p>
+        </StickerCard>
       </Section>
 
       <Section id="colors" title="Colors">

@@ -15,11 +15,13 @@ export const stickerColor: Record<StickerColor, string> = {
   inverse: "bg-inverse text-inverse-ink",
 };
 
-/** Hand-placed tilt, in degrees, as in the design. Uses the CSS `rotate` property,
- *  so it combines with hover/press `translate` instead of overriding it. */
+/** Hand-placed tilt, in degrees, as in the design. Pair the style with `tiltClass`.
+ *  It goes through a CSS variable (not an inline `rotate`) so hover classes like
+ *  `hover:rotate-0` can still override it. */
 export function tilt(deg?: number): CSSProperties | undefined {
-  return deg ? { rotate: `${deg}deg` } : undefined;
+  return deg ? ({ "--tilt": `${deg}deg` } as CSSProperties) : undefined;
 }
+export const tiltClass = "rotate-(--tilt)";
 
 /** Pressed-sticker feedback and a visible keyboard focus ring, for anything clickable. */
 export const pressable =

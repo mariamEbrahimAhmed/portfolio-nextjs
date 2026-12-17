@@ -1,5 +1,5 @@
 import { cx } from "@/lib/cx";
-import { stickerColor, tilt, type StickerColor } from "@/lib/sticker";
+import { stickerColor, tilt, tiltClass, type StickerColor } from "@/lib/sticker";
 
 // Variants from the design:
 // pill = hero badges ("based in Egypt"...): fully rounded, small text
@@ -22,7 +22,7 @@ export type BadgeProps = {
 export default function Badge({ variant = "tag", color = "white", tiltDeg, className, children }: BadgeProps) {
   return (
     <span
-      className={cx("inline-block border-2 border-sticker-ink font-semibold", stickerColor[color], variants[variant], className)}
+      className={cx("inline-block border-2 border-sticker-ink font-semibold", tiltClass, stickerColor[color], variants[variant], className)}
       style={tilt(tiltDeg)}
     >
       {children}
