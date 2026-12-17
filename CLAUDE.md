@@ -11,6 +11,16 @@ Personal portfolio built with **Next.js 16 (App Router)**, TypeScript, Tailwind 
 - `npm run lint`: ESLint
 - `npm start`: serve the production build
 
+## Self-review after every task (always, without being asked)
+
+Before reporting a task as done, review your own work:
+
+1. **Re-read the diff** (`git diff develop...HEAD` plus unstaged changes). Look for bugs, leftover debug code, unused imports, hard-coded text and anything outside the task's scope.
+2. **Check it against the request.** Was everything asked for done, and nothing extra?
+3. **Check the project rules in this file.** Translation keys must be in both `en.json` and `ar.json`, links must come from `@/i18n/navigation`, spacing must use RTL-safe classes, and the branch must be `feat/*` or `chore/*` from `develop`, never `master`.
+4. **Run `npm run lint` and `npm run build`.** Both must pass. For UI changes, also check `/en` and `/ar` in the running app.
+5. **Fix what you find,** then report what was done, what was checked, and anything left open.
+
 ## Git workflow (strict)
 
 - **Never commit or push directly to `master`.** `master` only changes through a reviewed PR from `develop`.
