@@ -1,10 +1,90 @@
 {
   "Metadata": {
-    "title": "Mariam Ebrahim | Portfolio",
-    "description": "Personal portfolio of Mariam Ebrahim"
+    "title": "Mariam Ibrahim | Portfolio",
+    "description": "Full-stack engineer building web & mobile apps from idea to app store."
   },
-  "Home": {
-    "greeting": "Hello"
+  "Header": {
+    "logo": "Mariam's notebook",
+    "nav": {
+      "work": "Work",
+      "stack": "Stack",
+      "how": "How I work",
+      "cv": "CV"
+    }
+  },
+  "Hero": {
+    "avatarAlt": "Illustrated avatar of Mariam",
+    "avatarCaption": "that's me!",
+    "title": "Hi, I'm Mariam. I build <highlight>web & mobile apps</highlight> from idea to app store.",
+    "intro": "Full-stack engineer, 2.5 years. React, Next.js, React Native, Flutter and NestJS. I design most of what I build and code with Claude Code every day.",
+    "badges": {
+      "location": "based in Egypt",
+      "openTo": "open to remote or relocation (visa sponsorship)",
+      "languages": "Arabic · English · German (A2 → B1)"
+    }
+  },
+  "Projects": {
+    "title": "Stuff I shipped",
+    "items": {
+      "careteam": {
+        "title": "Careteam",
+        "subtitle": "An iOS app for doctors",
+        "description": "Designed and built it alone, then got an unlisted iOS app with 14+ permissions through App Store review with no one to guide me.",
+        "outcome": "shipped in ~3 weeks"
+      },
+      "healthSync": {
+        "title": "Native data sync",
+        "subtitle": "Apple Health & Health Connect APIs",
+        "description": "A year of data was slow to fetch. I cut it to the last month, synced steps a few times a day, and showed backend data so every device matches.",
+        "outcome": "faster & consistent"
+      },
+      "medicalPod": {
+        "title": "Medical pod",
+        "subtitle": "Used at Hajj, for a client in Saudi Arabia",
+        "description": "Live patient vitals over WebSockets, QR codes with deep links on iOS and Android, and consultation audio streamed for transcription.",
+        "outcome": "real-time, web + mobile"
+      },
+      "supportChat": {
+        "title": "Support chat",
+        "subtitle": "Full stack, three clients",
+        "description": "NestJS backend, React web and Flutter mobile. Plus a NestJS feature I designed from the tables and relations up to the API.",
+        "outcome": "backend to UI"
+      }
+    }
+  },
+  "Toolbox": {
+    "title": "My toolbox",
+    "description": "What I've shipped with so far. I started on React and picked up React Native, Flutter and NestJS on the job, so a new stack doesn't scare me.",
+    "more": "+ whatever you use"
+  },
+  "HowIWork": {
+    "title": "How I work with AI",
+    "description": "I write almost all my code with Claude Code. Two Anthropic certifications.",
+    "steps": {
+      "plan": {
+        "title": "1. Plan",
+        "text": "A stronger model plans, a cheaper one implements."
+      },
+      "rules": {
+        "title": "2. Rules",
+        "text": "CLAUDE.md rules and skills for each project."
+      },
+      "delegate": {
+        "title": "3. Delegate",
+        "text": "Small tasks to subagents, with MCP."
+      },
+      "review": {
+        "title": "4. Review",
+        "text": "Claude tests and reviews first, then I do."
+      }
+    }
+  },
+  "Contact": {
+    "title": "Say hi!",
+    "description": "I also document what I learn on YouTube.",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "youtube": "YouTube"
   },
   "LocaleSwitcher": {
     "label": "Language",
