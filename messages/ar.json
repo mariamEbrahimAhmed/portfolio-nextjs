@@ -1,0 +1,14 @@
+{
+  "Metadata": {
+    "title": "مريم إبراهيم | معرض الأعمال",
+    "description": "معرض الأعمال الشخصي لمريم إبراهيم"
+  },
+  "Home": {
+    "greeting": "مرحبًا"
+  },
+  "LocaleSwitcher": {
+    "label": "اللغة",
+    "en": "English",
+    "ar": "العربية"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "Metadata": {
+    "title": "Mariam Ebrahim | Portfolio",
+    "description": "Personal portfolio of Mariam Ebrahim"
+  },
+  "Home": {
+    "greeting": "Hello"
+  },
+  "LocaleSwitcher": {
+    "label": "Language",
+    "en": "English",
+    "ar": "العربية"
+  }
+}
