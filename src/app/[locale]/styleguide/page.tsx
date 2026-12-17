@@ -6,12 +6,13 @@ import LocaleSwitcher from "@/components/controls/LocaleSwitcher";
 import SoundToggle from "@/components/controls/SoundToggle";
 import AvatarCard from "@/components/cards/AvatarCard";
 import ProjectCard from "@/components/cards/ProjectCard";
+import StepCard from "@/components/cards/StepCard";
 import ThemeToggle from "@/components/controls/ThemeToggle";
 import Badge from "@/components/ui/Badge";
 import StickerButton from "@/components/ui/StickerButton";
 import StickerCard from "@/components/ui/StickerCard";
 import { routing } from "@/i18n/routing";
-import { heroBadges, projects, siteLinks, toolbox, toolboxMore } from "@/lib/site";
+import { heroBadges, howSteps, projects, siteLinks, toolbox, toolboxMore } from "@/lib/site";
 import Section from "./Section";
 
 // Dev-only page that shows every component, to build and check them against the design.
@@ -134,6 +135,16 @@ export default async function StyleguidePage({ params }: PageProps<"/[locale]/st
             />
           ))}
         </div>
+      </Section>
+
+      <Section id="step-cards" title="Step cards (inside the panel)">
+        <StickerCard shape="panel" className="w-full">
+          <ol className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
+            {howSteps.map((step) => (
+              <StepCard key={step} title={how(`steps.${step}.title`)} text={how(`steps.${step}.text`)} />
+            ))}
+          </ol>
+        </StickerCard>
       </Section>
 
       <Section id="colors" title="Colors">
