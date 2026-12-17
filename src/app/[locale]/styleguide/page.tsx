@@ -5,9 +5,10 @@ import { notFound } from "next/navigation";
 import LocaleSwitcher from "@/components/controls/LocaleSwitcher";
 import SoundToggle from "@/components/controls/SoundToggle";
 import ThemeToggle from "@/components/controls/ThemeToggle";
+import Badge from "@/components/ui/Badge";
 import StickerButton from "@/components/ui/StickerButton";
 import { routing } from "@/i18n/routing";
-import { siteLinks } from "@/lib/site";
+import { heroBadges, siteLinks, toolbox, toolboxMore } from "@/lib/site";
 import Section from "./Section";
 
 // Dev-only page that shows every component, to build and check them against the design.
@@ -37,7 +38,12 @@ export default async function StyleguidePage({ params }: PageProps<"/[locale]/st
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const [header, contact] = await Promise.all([getTranslations("Header"), getTranslations("Contact")]);
+  const [header, contact, hero, toolboxT] = await Promise.all([
+    getTranslations("Header"),
+    getTranslations("Contact"),
+    getTranslations("Hero"),
+    getTranslations("Toolbox"),
+  ]);
 
 
   return (
@@ -69,6 +75,26 @@ export default async function StyleguidePage({ params }: PageProps<"/[locale]/st
           <StickerButton href={siteLinks.youtube} size="md">
             {contact("youtube")}
           </StickerButton>
+        </div>
+      </Section>
+
+      <Section id="badges" title="Badges">
+        <div data-testid="badges-pill" className="flex flex-wrap gap-2.5">
+          {heroBadges.map(({ key, color }) => (
+            <Badge key={key} variant="pill" color={color}>
+              {hero(`badges.${key}`)}
+            </Badge>
+          ))}
+        </div>
+        <div data-testid="badges-tag" className="flex flex-wrap gap-3">
+          {toolbox.map(({ name, color, tilt }) => (
+            <Badge key={name} color={color} tiltDeg={tilt}>
+              {name}
+            </Badge>
+          ))}
+          <Badge color={toolboxMore.color} tiltDeg={toolboxMore.tilt}>
+            {toolboxT("more")}
+          </Badge>
         </div>
       </Section>
 
