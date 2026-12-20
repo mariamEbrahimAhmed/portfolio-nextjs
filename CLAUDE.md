@@ -25,11 +25,18 @@ Personal portfolio built with **Next.js 16 (App Router)**, TypeScript, Tailwind 
 messages/            en.json, ar.json (translation keys must match across files)
 src/
   app/[locale]/      all routes live under the locale segment (layout.tsx = root layout)
+  app/api/           route handlers (e.g. cv/route.ts serves the CV download)
   components/
+    <section>/       one folder per page section: hero, about, work, stack, how, contact.
+                     Each has <Name>Section.tsx (async server component, loads its own
+                     translations), its child components, and data.ts for its lists.
+    layout/          PageSection, SiteHeader
+    ui/              shared sticker primitives (StickerButton, StickerCard, Badge, Heading, Highlighter)
     controls/        ThemeToggle, SoundToggle, LocaleSwitcher
     icons/           shared SVG icon components (Icon wrapper + named icons)
     providers/       ThemeProvider, SoundProvider
-  lib/               fonts.ts, site.ts (links, toolbox, projects)
+  hooks/             shared client hooks
+  lib/               site-wide helpers: fonts.ts, sticker.ts, site.ts (links, downloads), effects
   i18n/
     routing.ts       locales, default locale, RTL helper (getDirection)
     navigation.ts    locale-aware Link / useRouter / usePathname / redirect
@@ -58,7 +65,8 @@ Design source: the "Mariam portfolio designs" canvas, artboards **2 · Sticker n
 - SVGs: by default save them as files in `public/images/` (illustrations, logos, decorative art, like the avatar). Keep an SVG as code only when there's a reason: UI icons that must follow the text color and theme (`currentColor`) go in `src/components/icons/index.tsx` as named components on the shared `Icon` wrapper (`aria-hidden`, `size`). Never paste raw `<svg>` into a component.
 - Sound: spread `usePop()` from `@/components/providers/SoundProvider` on clickable stickers; `SoundToggle` mutes.
 - New components: check them on the page in light/dark and en/ar against the design values before opening the PR.
-- Links and the toolbox and project lists live in `src/lib/site.ts`. Every visible text goes in `messages/*.json`.
+- Site-wide links live in `src/lib/site.ts`. A section's lists (toolbox, projects, traits…) live in its own `components/<section>/data.ts`. `lib/` never imports from `components/`. Every visible text goes in `messages/*.json`.
+- `app/[locale]/page.tsx` only lists sections. Put section markup in its `<Name>Section.tsx`, not in the page.
 
 ## Next.js best practices
 
