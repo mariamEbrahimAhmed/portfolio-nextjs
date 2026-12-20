@@ -1,0 +1,48 @@
+/* "What I bring" trait stickers: lined note paper with a folded bottom-right corner */
+
+/* Washi tape on top of every sticker */
+.tape {
+  top: -9px;
+  left: calc(50% - 27px);
+  width: 54px;
+  height: 18px;
+  border: 1.2px solid color-mix(in srgb, var(--sticker-ink) 25%, transparent);
+  background: color-mix(in srgb, var(--pink) 95%, transparent);
+  rotate: -4deg;
+}
+
+.sticker {
+  --shadow-rest: 3px;
+  --fold: 18px;
+  --fold-cut: polygon(0 0, 100% 0, 100% calc(100% - var(--fold)), calc(100% - var(--fold)) 100%, 0 100%);
+}
+.sticker .shadow {
+  border-radius: 6px;
+  clip-path: var(--fold-cut);
+}
+.sticker .face {
+  border: 2px solid var(--sticker-ink);
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(transparent 0 19px, var(--note-line) 19px 20px),
+    var(--sticker-paper);
+  clip-path: var(--fold-cut);
+}
+/* the folded-over flap: pink triangle with ink fold lines */
+.sticker .face::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: var(--fold);
+  height: var(--fold);
+  border-top: 2px solid var(--sticker-ink);
+  border-left: 2px solid var(--sticker-ink);
+  background: linear-gradient(
+    to bottom right,
+    var(--pink) calc(50% - 1px),
+    var(--sticker-ink) calc(50% - 1px) 50%,
+    transparent 50%
+  );
+  background-origin: border-box;
+}

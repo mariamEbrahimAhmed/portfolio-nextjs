@@ -1,0 +1,203 @@
+{
+  "Metadata": {
+    "title": "Mariam Ibrahim | Portfolio",
+    "description": "Full-Stack-Entwicklerin, die Web- und Mobile-Apps von der Idee bis zum Release baut."
+  },
+  "Header": {
+    "nav": {
+      "work": "Projekte",
+      "stack": "Stack",
+      "how": "Arbeitsweise",
+      "cv": "Lebenslauf"
+    }
+  },
+  "Hero": {
+    "avatarAlt": "Illustrierter Avatar von Mariam",
+    "avatarCaption": "das bin ich!",
+    "title": "Hi, ich bin Mariam. Ich baue <highlight>Web- & Mobile-Apps</highlight> von der Idee bis zum Release.",
+    "intro": "Full-Stack-Entwicklerin mit 2,5 Jahren Erfahrung. React, Next.js, React Native, Flutter und NestJS. Das meiste, was ich baue, gestalte ich selbst, und ich programmiere jeden Tag mit Claude Code.",
+    "badges": {
+      "location": "lebt in Ägypten",
+      "openTo": "Offen für Remote & Umzug",
+      "languages": "Arabisch · Englisch · Deutsch (A2 → B1)"
+    }
+  },
+  "Work": {
+    "title": "Was ich gebaut habe",
+    "deckLabel": "Projektkarten. Die oberste Karte ziehen oder antippen oder mit den Pfeiltasten links und rechts durch den Stapel blättern.",
+    "showCard": "{title} zeigen",
+    "items": {
+      "careteam": {
+        "title": "Careteam",
+        "subtitle": "Ärzte-App · iOS & Android · allein",
+        "text": "Allein für iOS und Android gestaltet und gebaut und ohne Anleitung mit 14+ Berechtigungen durch das Store-Review gebracht.",
+        "tags": [
+          "~3 Wochen",
+          "Flutter"
+        ]
+      },
+      "integrations": {
+        "title": "Was ich angebunden habe",
+        "subtitle": "Native APIs und SDKs, Web und Mobile",
+        "text": "Gesundheitsdaten, Videoanrufe, Buchungen, Inhalte, Push, Zahlungen und Login.",
+        "tags": [
+          "SDKs",
+          "native APIs"
+        ]
+      },
+      "deepLinks": {
+        "title": "Deep Links & QR",
+        "subtitle": "Web → App · iOS & Android",
+        "text": "QR-Codes und Links im Web, die die Mobile-App direkt auf dem richtigen Screen öffnen oder, wenn sie nicht installiert ist, zum App Store oder zu Google Play führen.",
+        "tags": [
+          "Deep Links",
+          "QR"
+        ]
+      },
+      "videoConsults": {
+        "title": "Video-Sprechstunden",
+        "subtitle": "Daily.co · Web & Mobile",
+        "text": "Ärzte im Web und Patienten auf Mobile treffen sich im selben Videoanruf, gebaut mit Daily.co.",
+        "tags": [
+          "Videoanrufe",
+          "Daily.co"
+        ]
+      },
+      "notifications": {
+        "title": "Push-Benachrichtigungen",
+        "subtitle": "Vordergrund & Hintergrund · iOS & Android",
+        "text": "Benachrichtigungen, die ankommen, egal ob die App offen ist oder im Hintergrund läuft.",
+        "tags": [
+          "Push",
+          "Mobile"
+        ]
+      },
+      "medicalPod": {
+        "title": "Medical Pod",
+        "subtitle": "Live-Vitaldaten-Dashboard · Web",
+        "text": "Live-Vitaldaten per WebSockets in ein Web-Dashboard gestreamt.",
+        "tags": [
+          "Echtzeit",
+          "Web"
+        ]
+      },
+      "supportChat": {
+        "title": "Support-Chat",
+        "subtitle": "Full Stack · drei Clients",
+        "text": "NestJS-Backend, React im Web und Flutter auf Mobile. Tabellen und Relationen bis zur API selbst entworfen.",
+        "tags": [
+          "Backend → UI"
+        ]
+      },
+      "courses": {
+        "title": "Therapie-Kurs-App",
+        "subtitle": "React Native · Strapi",
+        "text": "Mitarbeit an der Mobile-App in React Native. Die Kursinhalte werden in Strapi verwaltet, so kann das Team neue Lektionen ohne App-Update veröffentlichen.",
+        "tags": [
+          "React Native",
+          "Strapi",
+          "Headless CMS"
+        ]
+      }
+    }
+  },
+  "Toolbox": {
+    "title": "Meine Werkzeugkiste",
+    "description": "Damit habe ich bisher gearbeitet. Angefangen habe ich mit React; React Native, Flutter und NestJS habe ich im Job gelernt. Ein neuer Stack schreckt mich also nicht ab.",
+    "more": "+ was auch immer ihr nutzt"
+  },
+  "HowIWork": {
+    "title": "Wie ich mit KI arbeite",
+    "description": "Meinen gesamten Code schreibe ich mit Claude Code.",
+    "certifications": "Meine Anthropic-Zertifikate",
+    "terminal": {
+      "label": "So arbeite ich: eine Terminal-Sitzung mit Claude Code",
+      "lines": [
+        "<c># 1. Planen mit dem stärkeren Modell</c>",
+        "<p>›</p> plane das Feature: Dateien, Daten, Randfälle",
+        "<ok>✓ Plan fertig</ok>",
+        "<c># 2. Projektregeln laden</c>",
+        "<hl>CLAUDE.md</hl> + Projekt-Skills",
+        "<c># 3. Delegieren</c>",
+        "<p>›</p> Subagent: kleine, klare Aufgabe · MCP-Tools",
+        "<c># 4. Review</c>",
+        "<ok>✓ End-to-End-Test bestanden  ✓ Unit-Tests</ok>",
+        "<ok>✓ Claude-Review</ok>  → <hl>jetzt prüfe ich</hl>"
+      ]
+    }
+  },
+  "Contact": {
+    "title": "Sag hallo!",
+    "description": "Was ich lerne, dokumentiere ich auch auf YouTube.",
+    "email": "E-Mail",
+    "copied": "Kopiert!",
+    "linkedin": "LinkedIn",
+    "youtube": "YouTube"
+  },
+  "ThemeToggle": {
+    "toLight": "Zum hellen Modus wechseln",
+    "toDark": "Zum dunklen Modus wechseln"
+  },
+  "SoundToggle": {
+    "turnOn": "Töne einschalten",
+    "turnOff": "Töne ausschalten"
+  },
+  "LocaleSwitcher": {
+    "label": "Sprache",
+    "en": "English",
+    "ar": "العربية",
+    "de": "Deutsch",
+    "short": {
+      "en": "EN",
+      "de": "DE",
+      "ar": "ع"
+    }
+  },
+  "StickerButton": {
+    "newTab": "(öffnet in einem neuen Tab)"
+  },
+  "Traits": {
+    "title": "Ein bisschen über mich",
+    "pack": {
+      "name": "Mariam-Pack",
+      "open": "zum Öffnen tippen",
+      "close": "zum Einpacken tippen",
+      "openLabel": "Das Sticker-Pack öffnen",
+      "closeLabel": "Die Sticker wieder einpacken"
+    },
+    "hint": {
+      "desktop": "Sticker doppelt anklicken zum Umdrehen · ziehen zum Verschieben",
+      "mobile": "Sticker antippen zum Umdrehen"
+    },
+    "items": {
+      "alone": {
+        "title": "Findet selbst Lösungen",
+        "proof": "Careteam in ~3 Wochen in den App Store gebracht, ohne Anleitung."
+      },
+      "designs": {
+        "title": "Gestaltet, was ich baue",
+        "proof": "Die meisten Features gestalte ich selbst, UI und Code."
+      },
+      "endToEnd": {
+        "title": "Von A bis Z",
+        "proof": "Den Support-Chat von der Datenbank bis zur UI gebaut."
+      },
+      "stores": {
+        "title": "Bringt Apps in die Stores",
+        "proof": "App Store + Google Play, u. a. eine App mit 14+ Berechtigungen."
+      },
+      "ambiguity": {
+        "title": "Kommt mit Unklarheit klar",
+        "proof": "Ich komme mit Unklarheit im Job zurecht und bringe meine eigene Sicht in alles ein, was ich baue."
+      },
+      "flexible": {
+        "title": "Stack-flexibel",
+        "proof": "React → React Native, Flutter, NestJS im Job gelernt."
+      },
+      "learning": {
+        "title": "Lernt & verbessert sich",
+        "proof": "Ich will mich immer verbessern und mehr lernen, im Job und als Mensch."
+      }
+    }
+  }
+}
