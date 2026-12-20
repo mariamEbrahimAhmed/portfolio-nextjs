@@ -1,10 +1,9 @@
 {
   "Metadata": {
     "title": "Mariam Ibrahim | Portfolio",
-    "description": "Full-stack engineer building web & mobile apps from idea to app store."
+    "description": "Full-stack engineer building web & mobile apps from idea to release."
   },
   "Header": {
-    "logo": "Mariam's notebook",
     "nav": {
       "work": "Work",
       "stack": "Stack",
@@ -15,40 +14,90 @@
   "Hero": {
     "avatarAlt": "Illustrated avatar of Mariam",
     "avatarCaption": "that's me!",
-    "title": "Hi, I'm Mariam. I build <highlight>web & mobile apps</highlight> from idea to app store.",
+    "title": "Hi, I'm Mariam. I build <highlight>web & mobile apps</highlight> from idea to release.",
     "intro": "Full-stack engineer, 2.5 years. React, Next.js, React Native, Flutter and NestJS. I design most of what I build and code with Claude Code every day.",
     "badges": {
       "location": "based in Egypt",
-      "openTo": "open to remote or relocation (visa sponsorship)",
+      "openTo": "Open to remote & relocation",
       "languages": "Arabic · English · German (A2 → B1)"
     }
   },
-  "Projects": {
+  "Work": {
     "title": "Stuff I shipped",
+    "deckLabel": "Project cards. Drag or tap the top card, or use the left and right arrow keys, to move through the deck.",
+    "showCard": "Show {title}",
     "items": {
       "careteam": {
         "title": "Careteam",
-        "subtitle": "An iOS app for doctors",
-        "description": "Designed and built it alone, then got an unlisted iOS app with 14+ permissions through App Store review with no one to guide me.",
-        "outcome": "shipped in ~3 weeks"
+        "subtitle": "Doctor app · iOS & Android · solo",
+        "text": "Designed and built it alone for iOS and Android, and got it through store review with 14+ permissions and no guidance.",
+        "tags": [
+          "~3 weeks",
+          "Flutter"
+        ]
       },
-      "healthSync": {
-        "title": "Native data sync",
-        "subtitle": "Apple Health & Health Connect APIs",
-        "description": "A year of data was slow to fetch. I cut it to the last month, synced steps a few times a day, and showed backend data so every device matches.",
-        "outcome": "faster & consistent"
+      "integrations": {
+        "title": "Things I've plugged in",
+        "subtitle": "Native APIs and SDKs, web and mobile",
+        "text": "Health data, video calls, booking, content, push, payments and sign-in.",
+        "tags": [
+          "SDKs",
+          "native APIs"
+        ]
+      },
+      "deepLinks": {
+        "title": "Deep links & QR",
+        "subtitle": "Web → app · iOS & Android",
+        "text": "QR codes and links on the web that open the mobile app straight on the right screen, or send you to the App Store or Google Play if it isn't installed.",
+        "tags": [
+          "deep links",
+          "QR"
+        ]
+      },
+      "videoConsults": {
+        "title": "Video consultations",
+        "subtitle": "Daily.co · web & mobile",
+        "text": "Doctors on the web and patients on mobile meet in the same video call, built on Daily.co.",
+        "tags": [
+          "video calls",
+          "Daily.co"
+        ]
+      },
+      "notifications": {
+        "title": "Push notifications",
+        "subtitle": "Foreground & background · iOS & Android",
+        "text": "Notifications that reach users whether the app is open or running in the background.",
+        "tags": [
+          "push",
+          "mobile"
+        ]
       },
       "medicalPod": {
         "title": "Medical pod",
-        "subtitle": "Used at Hajj, for a client in Saudi Arabia",
-        "description": "Live patient vitals over WebSockets, QR codes with deep links on iOS and Android, and consultation audio streamed for transcription.",
-        "outcome": "real-time, web + mobile"
+        "subtitle": "Live vitals dashboard · web",
+        "text": "Live vitals streamed over WebSockets into a web dashboard.",
+        "tags": [
+          "real-time",
+          "web"
+        ]
       },
       "supportChat": {
         "title": "Support chat",
-        "subtitle": "Full stack, three clients",
-        "description": "NestJS backend, React web and Flutter mobile. Plus a NestJS feature I designed from the tables and relations up to the API.",
-        "outcome": "backend to UI"
+        "subtitle": "Full stack · three clients",
+        "text": "NestJS backend, React on the web and Flutter on mobile. I designed the tables and relations through to the API.",
+        "tags": [
+          "backend → UI"
+        ]
+      },
+      "courses": {
+        "title": "Therapy courses app",
+        "subtitle": "React Native · Strapi",
+        "text": "Worked on the mobile app in React Native. Course content is managed in Strapi, so the team can publish lessons without an app update.",
+        "tags": [
+          "React Native",
+          "Strapi",
+          "headless CMS"
+        ]
       }
     }
   },
@@ -59,30 +108,29 @@
   },
   "HowIWork": {
     "title": "How I work with AI",
-    "description": "I write almost all my code with Claude Code. Two Anthropic certifications.",
-    "steps": {
-      "plan": {
-        "title": "1. Plan",
-        "text": "A stronger model plans, a cheaper one implements."
-      },
-      "rules": {
-        "title": "2. Rules",
-        "text": "CLAUDE.md rules and skills for each project."
-      },
-      "delegate": {
-        "title": "3. Delegate",
-        "text": "Small tasks to subagents, with MCP."
-      },
-      "review": {
-        "title": "4. Review",
-        "text": "Claude tests and reviews first, then I do."
-      }
+    "description": "I write all my code with Claude Code.",
+    "certifications": "My Anthropic certifications",
+    "terminal": {
+      "label": "How I work: a terminal session with Claude Code",
+      "lines": [
+        "<c># 1. Plan with the stronger model</c>",
+        "<p>›</p> plan the feature: files, data, edge cases",
+        "<ok>✓ plan ready</ok>",
+        "<c># 2. Project rules load</c>",
+        "<hl>CLAUDE.md</hl> + project skills",
+        "<c># 3. Delegate</c>",
+        "<p>›</p> subagent: small focused task · MCP tools",
+        "<c># 4. Review</c>",
+        "<ok>✓ end-to-end test passed  ✓ unit tests</ok>",
+        "<ok>✓ Claude review</ok>  → <hl>now I check it</hl>"
+      ]
     }
   },
   "Contact": {
     "title": "Say hi!",
     "description": "I also document what I learn on YouTube.",
     "email": "Email",
+    "copied": "Copied!",
     "linkedin": "LinkedIn",
     "youtube": "YouTube"
   },
@@ -97,6 +145,59 @@
   "LocaleSwitcher": {
     "label": "Language",
     "en": "English",
-    "ar": "العربية"
+    "ar": "العربية",
+    "de": "Deutsch",
+    "short": {
+      "en": "EN",
+      "de": "DE",
+      "ar": "ع"
+    }
+  },
+  "StickerButton": {
+    "newTab": "(opens in a new tab)"
+  },
+  "Traits": {
+    "title": "A bit about me",
+    "pack": {
+      "name": "Mariam pack",
+      "open": "tap to open",
+      "close": "tap to pack up",
+      "openLabel": "Open the sticker pack",
+      "closeLabel": "Pack the stickers back up"
+    },
+    "hint": {
+      "desktop": "Double-click a sticker to flip it · drag it around",
+      "mobile": "Tap a sticker to flip it"
+    },
+    "items": {
+      "alone": {
+        "title": "Figures it out alone",
+        "proof": "Shipped Careteam to the App Store in ~3 weeks, no guidance."
+      },
+      "designs": {
+        "title": "Designs what I build",
+        "proof": "I design most of my features myself, UI and code."
+      },
+      "endToEnd": {
+        "title": "Owns it end to end",
+        "proof": "Built the support chat from the database to the UI."
+      },
+      "stores": {
+        "title": "Gets apps into stores",
+        "proof": "App Store + Google Play, incl. an app with 14+ permissions."
+      },
+      "ambiguity": {
+        "title": "Fine with ambiguity",
+        "proof": "I handle ambiguity at work and add my own perspective to everything I build."
+      },
+      "flexible": {
+        "title": "Stack-flexible",
+        "proof": "React → React Native, Flutter, NestJS on the job."
+      },
+      "learning": {
+        "title": "Always improving & learning",
+        "proof": "Always eager to improve and learn more, at work and as a person."
+      }
+    }
   }
 }
