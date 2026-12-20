@@ -51,11 +51,11 @@ src/
 
 Design source: the "Mariam portfolio designs" canvas, artboards **2 · Sticker notebook** (light) and **2b** (dark).
 
-- All colors, radii and shadows are tokens in `src/app/globals.css`. **Never hard-code hex values in components.** Use the Tailwind utilities: `bg-paper`, `text-ink`, `bg-mint` / `bg-pink` / `bg-butter` / `bg-sky` / `bg-sun`, `bg-sticker-paper`, `text-sticker-ink`, `border-sticker-ink`, `bg-inverse text-inverse-ink`, `rounded-chip|button|card|panel|avatar`, `shadow-sticker-sm|sticker|sticker-md|sticker-lg`.
+- All colors, radii and shadows are tokens in `src/app/globals.css`. **Never hard-code hex values in components.** Use the Tailwind utilities: `bg-paper`, `text-ink`, `bg-mint` / `bg-pink` / `bg-butter` / `bg-sky` / `bg-sun`, `bg-sticker-paper`, `text-sticker-ink`, `border-sticker-ink`, `bg-inverse text-inverse-ink`, `rounded-chip|button|card|panel|avatar`, `shadow-sticker-sm|sticker|sticker-md|sticker-lg`, `shadow-on-sticker-xs|on-sticker` (for stickers placed on a white card: stays ink in dark mode).
 - Stickers (cards, chips, buttons) keep the same colors in both themes. Their text and borders always use `sticker-ink`. Only the page (`paper`, `ink`, shadow color, links, inverse chip) changes in dark mode.
 - Fonts: `font-display` (Shantell Sans, Baloo Bhaijaan 2 for Arabic) for headings, logo and card titles; `font-sans` (Inter, IBM Plex Sans Arabic) for body. Defined in `src/lib/fonts.ts`.
 - Theme: `next-themes` (`class` strategy, follows the OS by default). Use `dark:` variants only if a token can't cover it.
-- Icons: add each icon as a named component in `src/components/icons/index.tsx`, built on the shared `Icon` wrapper (`currentColor`, `aria-hidden`). Never paste raw `<svg>` into a component. Images and illustrations (like the avatar) go in `public/images/`.
+- SVGs: by default save them as files in `public/images/` (illustrations, logos, decorative art, like the avatar). Keep an SVG as code only when there's a reason: UI icons that must follow the text color and theme (`currentColor`) go in `src/components/icons/index.tsx` as named components on the shared `Icon` wrapper (`aria-hidden`, `size`). Never paste raw `<svg>` into a component.
 - Sound: spread `usePop()` from `@/components/providers/SoundProvider` on clickable stickers; `SoundToggle` mutes.
 - New components: check them on the page in light/dark and en/ar against the design values before opening the PR.
 - Links and the toolbox and project lists live in `src/lib/site.ts`. Every visible text goes in `messages/*.json`.
