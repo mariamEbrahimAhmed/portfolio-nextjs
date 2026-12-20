@@ -110,3 +110,41 @@ html[lang="ar"] {
     color: var(--link-hover);
   }
 }
+
+/* Hero highlighter: the mint band draws in like a highlighter pen swiped across the words */
+@layer components {
+  .highlighter {
+    --hl-height: 70%; /* band height: tall enough for dark letters on the dark page */
+    --hl-y: 80%; /* band position: sits low, the bottom edge just under the words */
+    background: linear-gradient(var(--mint), var(--mint)) no-repeat;
+    background-position: 0 var(--hl-y);
+    background-size: 0% var(--hl-height);
+    padding: 0 4px;
+    -webkit-box-decoration-break: clone; /* each wrapped line gets its own band */
+    box-decoration-break: clone;
+    animation: highlighter-draw 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.2s forwards;
+  }
+
+  /* right-to-left languages: swipe from the right */
+  [dir="rtl"] .highlighter {
+    background-position: 100% var(--hl-y);
+  }
+
+  /* already played in this page load, or reduced motion: show it fully drawn */
+  .highlighter-drawn {
+    animation: none;
+    background-size: 100% var(--hl-height);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .highlighter {
+      animation: none;
+      background-size: 100% var(--hl-height);
+    }
+  }
+}
+
+@keyframes highlighter-draw {
+  to {
+    background-size: 100% var(--hl-height);
+  }
+}

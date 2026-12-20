@@ -15,8 +15,8 @@ export const avatar = { src: "/images/avatar.svg", size: 280 } as const;
 // Hero badges: text comes from messages (Hero.badges.<key>)
 export const heroBadges: { key: "location" | "openTo" | "languages"; color: StickerColor }[] = [
   { key: "location", color: "pink" },
-  { key: "openTo", color: "sky" },
   { key: "languages", color: "butter" },
+  { key: "openTo", color: "sky" },
 ];
 
 // Tool names are proper nouns, so they are not translated.
