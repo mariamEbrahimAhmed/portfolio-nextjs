@@ -1,31 +1,218 @@
 @import "tailwindcss";
+@import "./cursors.css";
 
+/* Dark mode follows the `.dark` class that next-themes puts on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────── Design tokens: "Sticker notebook" ─────────────
+   Light = design 2, dark = design 2b.
+   Stickers (cards, chips, buttons) keep the same colors in both themes,
+   so their text and border always use --sticker-ink. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* page */
+  --paper: #fff8ec; /* page background */
+  --paper-dot: #ead9bd; /* dotted grid */
+  --ink: #2b2320; /* page text */
+  --shadow-ink: #2b2320; /* hard offset shadow under stickers */
+
+  /* stickers (same in both themes) */
+  --sticker-ink: #2b2320; /* text + borders on stickers */
+  --sticker-paper: #ffffff; /* white sticker */
+  --mint: #b8ecd8;
+  --pink: #ffd6e3;
+  --butter: #ffe7a8; /* primary CTA (CV, Email) */
+  --sky: #d8e6ff;
+  --sun: #ffcf5c; /* deeper yellow (confetti, sticker rain) */
+  --tape: #ffc8d7; /* deeper pink (confetti, sticker rain) */
+  --pink-deep: #ffb3cf; /* sticker pack stripes, with --pink */
+  --cream: #fff8ec; /* cream label (stays cream in dark mode) */
+  --note-line: #eadfd2; /* ruled lines on the trait note stickers (stays the same in dark mode) */
+
+  /* inverted chip ("+ whatever you use") */
+  --inverse: #2b2320;
+  --inverse-ink: #fff8ec;
+
+  /* links */
+  --link: #b4361a;
+  --link-hover: #8a2610;
+
+  /* font stacks: Latin first, Arabic fonts pick up any Arabic glyphs */
+  --display-stack: var(--font-shantell), var(--font-baloo-bhaijaan), cursive;
+  --body-stack: var(--font-inter), var(--font-plex-arabic), system-ui, sans-serif;
+}
+
+.dark {
+  --paper: #1b1714;
+  --paper-dot: #3a322c;
+  --ink: #fbf3e6;
+  --shadow-ink: #fbf3e6;
+
+  --inverse: #fbf3e6;
+  --inverse-ink: #2b2320;
+
+  --link: #ffb39c;
+  --link-hover: #ffd3c6;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-arabic: var(--font-arabic);
-}
+  --color-paper: var(--paper);
+  --color-paper-dot: var(--paper-dot);
+  --color-ink: var(--ink);
+  --color-shadow-ink: var(--shadow-ink);
+  --color-sticker-ink: var(--sticker-ink);
+  --color-sticker-paper: var(--sticker-paper);
+  --color-mint: var(--mint);
+  --color-pink: var(--pink);
+  --color-butter: var(--butter);
+  --color-sky: var(--sky);
+  --color-sun: var(--sun);
+  --color-tape: var(--tape);
+  --color-pink-deep: var(--pink-deep);
+  --color-cream: var(--cream);
+  --color-inverse: var(--inverse);
+  --color-inverse-ink: var(--inverse-ink);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* fonts: the stacks live in plain variables so html[lang="ar"] can swap them */
+  --font-display: var(--display-stack);
+  --font-sans: var(--body-stack);
+
+  /* radii */
+  --radius-chip: 12px;
+  --radius-button: 14px;
+  --radius-card: 22px;
+  --radius-panel: 26px;
+  --radius-avatar: 28px;
+
+  /* hard "sticker" shadows (offset, no blur) */
+  --shadow-sticker-sm: 3px 3px 0 var(--shadow-ink);
+  --shadow-sticker: 4px 4px 0 var(--shadow-ink);
+  --shadow-sticker-md: 6px 6px 0 var(--shadow-ink);
+  --shadow-sticker-lg: 8px 8px 0 var(--shadow-ink);
+  /* for stickers placed on another sticker (a white card): stays ink in dark mode */
+  --shadow-on-sticker-xs: 2px 2px 0 var(--sticker-ink);
+  --shadow-on-sticker: 4px 4px 0 var(--sticker-ink);
+
+  /* trait stickers landing in the mobile grid */
+  --animate-pop-in: pop-in 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  /* selected language box tilting into place after a language switch */
+  --animate-lang-pop: lang-pop 0.22s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+  @keyframes lang-pop {
+    from {
+      rotate: 0deg;
+      scale: 1;
+      box-shadow: 3px 3px 0 var(--shadow-ink);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(-40px) scale(0.6);
+    }
+  }
+
+  /* the sticker pack opening: a quick jiggle (transform, so it stacks with the tilt) */
+  --animate-shake: shake 0.35s ease-in-out;
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0);
+    }
+    20% {
+      transform: translate(-4px, 1px) rotate(-4deg);
+    }
+    40% {
+      transform: translate(4px, -1px) rotate(4deg);
+    }
+    60% {
+      transform: translate(-3px, 0) rotate(-3deg);
+    }
+    80% {
+      transform: translate(3px, 0) rotate(2deg);
+    }
+  }
+
+  /* a little shake; uses `transform`, so it stacks with a sticker's tilt (`rotate`) */
+  --animate-wiggle: wiggle 0.45s ease-in-out;
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    20% {
+      transform: rotate(-5deg);
+    }
+    40% {
+      transform: rotate(4deg);
+    }
+    60% {
+      transform: rotate(-3deg);
+    }
+    80% {
+      transform: rotate(2deg);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+/* Arabic: Shantell Sans and Inter have no Arabic glyphs, so put the Arabic fonts first */
+html[lang="ar"] {
+  --display-stack: var(--font-baloo-bhaijaan), var(--font-shantell), cursive;
+  --body-stack: var(--font-plex-arabic), var(--font-inter), system-ui, sans-serif;
 }
 
-html[lang="ar"] body {
-  font-family: var(--font-arabic), system-ui, sans-serif;
+/* Base element styles live in the base layer, so component utilities always override them */
+@layer base {
+  body {
+    background-color: var(--paper);
+    background-image: radial-gradient(var(--paper-dot) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: var(--body-stack);
+  }
+
+  a {
+    color: var(--link);
+  }
+  a:hover {
+    color: var(--link-hover);
+  }
+}
+
+/* Hero highlighter: the mint band draws in like a highlighter pen swiped across the words */
+@layer components {
+  .highlighter {
+    --hl-height: 70%; /* band height: tall enough for dark letters on the dark page */
+    --hl-y: 80%; /* band position: sits low, the bottom edge just under the words */
+    background: linear-gradient(var(--mint), var(--mint)) no-repeat;
+    background-position: 0 var(--hl-y);
+    background-size: 0% var(--hl-height);
+    padding: 0 4px;
+    -webkit-box-decoration-break: clone; /* each wrapped line gets its own band */
+    box-decoration-break: clone;
+    animation: highlighter-draw 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.2s forwards;
+  }
+
+  /* right-to-left languages: swipe from the right */
+  [dir="rtl"] .highlighter {
+    background-position: 100% var(--hl-y);
+  }
+
+  /* already played in this page load, or reduced motion: show it fully drawn */
+  .highlighter-drawn {
+    animation: none;
+    background-size: 100% var(--hl-height);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .highlighter {
+      animation: none;
+      background-size: 100% var(--hl-height);
+    }
+  }
+}
+
+@keyframes highlighter-draw {
+  to {
+    background-size: 100% var(--hl-height);
+  }
 }
