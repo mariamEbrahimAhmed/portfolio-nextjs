@@ -46,14 +46,3 @@ export const toolbox: { name: string; color: StickerColor; tilt?: number }[] = [
 
 // The last toolbox tag ("+ whatever you use"), text from messages (Toolbox.more)
 export const toolboxMore: { color: StickerColor; tilt: number } = { color: "inverse", tilt: -2 };
-
-// Project cards: text comes from messages (Projects.items.<key>)
-export const projects: { key: "careteam" | "healthSync" | "medicalPod" | "supportChat"; color: StickerColor; tilt: number }[] = [
-  { key: "careteam", color: "mint", tilt: -1.5 },
-  { key: "healthSync", color: "pink", tilt: 1.2 },
-  { key: "medicalPod", color: "butter", tilt: -0.8 },
-  { key: "supportChat", color: "sky", tilt: 1 },
-];
-
-// "How I work with AI" steps, in order: text from messages (HowIWork.steps.<key>)
-export const howSteps = ["plan", "rules", "delegate", "review"] as const;

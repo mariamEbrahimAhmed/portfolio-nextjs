@@ -18,7 +18,6 @@
   --sticker-ink: #2b2320; /* text + borders on stickers */
   --sticker-paper: #ffffff; /* white sticker */
   --mint: #b8ecd8;
-  --mint-soft: #c8ecdf; /* avatar background */
   --pink: #ffd6e3;
   --butter: #ffe7a8;
   --sky: #d8e6ff;
@@ -58,7 +57,6 @@
   --color-sticker-ink: var(--sticker-ink);
   --color-sticker-paper: var(--sticker-paper);
   --color-mint: var(--mint);
-  --color-mint-soft: var(--mint-soft);
   --color-pink: var(--pink);
   --color-butter: var(--butter);
   --color-sky: var(--sky);
@@ -75,7 +73,6 @@
   /* radii */
   --radius-chip: 12px;
   --radius-button: 14px;
-  --radius-step: 16px;
   --radius-card: 22px;
   --radius-panel: 26px;
   --radius-avatar: 28px;
