@@ -49,8 +49,8 @@ src/
 
 - No hard-coded user-facing text. Add the key to **both** `messages/en.json` and `messages/ar.json`.
 - Import `Link`, `useRouter`, `usePathname` and `redirect` from `@/i18n/navigation`, **not** `next/link` or `next/navigation`. Otherwise the locale prefix is lost.
-- Server components: `getTranslations` / `setRequestLocale` from `next-intl/server`. Client components: `useTranslations`.
-- Every page/layout under `[locale]` calls `setRequestLocale(locale)` so it stays statically rendered.
+- Server components: `getTranslations` from `next-intl/server`. Client components: `useTranslations`.
+- The locale comes from Next's root params (`next/root-params`, read in `src/i18n/request.ts`), so pages stay static without passing it around. Don't use `setRequestLocale`: it's deprecated. Need the locale value in a server component? `import { locale } from "next/root-params"` (or `getLocale()` from next-intl).
 - Arabic is RTL. Use logical Tailwind utilities (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`) instead of `ml/mr/pl/pr/left/right`. Flip direction-specific icons with `rtl:rotate-180` or `rtl:` variants.
 - Add a new locale: update `routing.ts` (and `rtlLocales` if needed), then add `messages/<locale>.json`.
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { SoundProvider } from "@/components/providers/SoundProvider";
 import ThemeProvider from "@/components/providers/ThemeProvider";
 import { getDirection, routing } from "@/i18n/routing";
@@ -27,9 +27,6 @@ export default async function LocaleLayout({
 }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-
-  // Enables static rendering for this locale
-  setRequestLocale(locale);
 
   return (
     // suppressHydrationWarning: next-themes sets the theme class before React hydrates

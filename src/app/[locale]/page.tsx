@@ -1,6 +1,3 @@
-import { hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
-import { notFound } from "next/navigation";
 import AboutSection from "@/components/about/AboutSection";
 import ContactSection from "@/components/contact/ContactSection";
 import HeroSection from "@/components/hero/HeroSection";
@@ -8,14 +5,10 @@ import HowSection from "@/components/how/HowSection";
 import SiteHeader from "@/components/layout/SiteHeader";
 import StackSection from "@/components/stack/StackSection";
 import WorkSection from "@/components/work/WorkSection";
-import { routing } from "@/i18n/routing";
 
 // Home page: the sections laid out like the "Sticker notebook" design.
-export default async function HomePage({ params }: PageProps<"/[locale]">) {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) notFound();
-  setRequestLocale(locale);
-
+// The locale is checked in the layout; sections read it through next-intl (root params).
+export default function HomePage() {
   return (
     <>
       <SiteHeader />
