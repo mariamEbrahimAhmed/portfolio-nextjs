@@ -3,8 +3,8 @@ import type { StickerColor } from "./sticker";
 // Links and non-translated data used across the site.
 export const siteLinks = {
   cv: "https://shorturl.at/471iU",
-  email: "mailto:[YOUR EMAIL]", // TODO: add your email
-  linkedin: "https://www.linkedin.com/", // TODO: add your LinkedIn profile URL
+  email: "mariam.ibrahem.ahmed.ibrahem@gmail.com", // plain address; the Email button copies it
+  linkedin: "https://www.linkedin.com/in/mariam-ibrahem-b2954915a/",
   youtube: "https://www.youtube.com/@MariamIbrahemAhmed",
 } as const;
 
