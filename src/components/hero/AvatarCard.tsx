@@ -1,6 +1,6 @@
 import Image from "next/image";
 import StickerCard from "@/components/ui/StickerCard";
-import { avatar } from "@/lib/site";
+import { avatar } from "./data";
 
 export type AvatarCardProps = {
   alt: string;

@@ -1,0 +1,44 @@
+/* "Stuff I shipped" deck. Colors as CSS variables. */
+.root {
+  --work-ink: var(--sticker-ink);
+  --work-careteam: #c3eadb;
+  --work-integrations: #f8d9e4;
+  --work-deep-links: #e4dcfb;
+  --work-video-consults: #fde0cc;
+  --work-notifications: #d6f0f5;
+  --work-medical-pod: #f7e6b3;
+  --work-support-chat: #dbe5fd;
+  --work-courses: #e3f0d3;
+  /* How much of each card color to mix into the base: 0% = plain base, 100% = full color */
+  /* Card base: close to the page background but a bit lighter, so cards still stand out */
+  --work-base: color-mix(in srgb, var(--paper) 50%, white);
+  --work-strength: 0%;
+  /* Card shadow: a soft, light shade under the white cards */
+  --work-shadow: 0 6px 18px color-mix(in srgb, var(--work-ink) 14%, transparent);
+}
+
+/* Dark mode: plain white cards, so they read as stickers on the dark page */
+:global(.dark) .root {
+  --work-base: var(--sticker-paper);
+}
+
+.card {
+  border: 2.5px solid var(--work-ink);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--work-shadow);
+  color: var(--work-ink);
+}
+
+/* the picture (no box: the SVGs draw their own frames) */
+.picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tag {
+  border: 1.5px solid var(--work-ink);
+  background: #fff;
+  border-radius: 999px;
+}

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./cursors.css";
 
 /* Dark mode follows the `.dark` class that next-themes puts on <html> */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -18,11 +19,14 @@
   --sticker-ink: #2b2320; /* text + borders on stickers */
   --sticker-paper: #ffffff; /* white sticker */
   --mint: #b8ecd8;
-  --mint-soft: #c8ecdf; /* avatar background */
   --pink: #ffd6e3;
-  --butter: #ffe7a8;
+  --butter: #ffe7a8; /* primary CTA (CV, Email) */
   --sky: #d8e6ff;
-  --sun: #ffcf5c; /* primary CTA (CV, Email) */
+  --sun: #ffcf5c; /* deeper yellow (confetti, sticker rain) */
+  --tape: #ffc8d7; /* deeper pink (confetti, sticker rain) */
+  --pink-deep: #ffb3cf; /* sticker pack stripes, with --pink */
+  --cream: #fff8ec; /* cream label (stays cream in dark mode) */
+  --note-line: #eadfd2; /* ruled lines on the trait note stickers (stays the same in dark mode) */
 
   /* inverted chip ("+ whatever you use") */
   --inverse: #2b2320;
@@ -58,11 +62,13 @@
   --color-sticker-ink: var(--sticker-ink);
   --color-sticker-paper: var(--sticker-paper);
   --color-mint: var(--mint);
-  --color-mint-soft: var(--mint-soft);
   --color-pink: var(--pink);
   --color-butter: var(--butter);
   --color-sky: var(--sky);
   --color-sun: var(--sun);
+  --color-tape: var(--tape);
+  --color-pink-deep: var(--pink-deep);
+  --color-cream: var(--cream);
   --color-inverse: var(--inverse);
   --color-inverse-ink: var(--inverse-ink);
   --color-link: var(--link);
@@ -75,7 +81,6 @@
   /* radii */
   --radius-chip: 12px;
   --radius-button: 14px;
-  --radius-step: 16px;
   --radius-card: 22px;
   --radius-panel: 26px;
   --radius-avatar: 28px;
@@ -85,6 +90,69 @@
   --shadow-sticker: 4px 4px 0 var(--shadow-ink);
   --shadow-sticker-md: 6px 6px 0 var(--shadow-ink);
   --shadow-sticker-lg: 8px 8px 0 var(--shadow-ink);
+  /* for stickers placed on another sticker (a white card): stays ink in dark mode */
+  --shadow-on-sticker-xs: 2px 2px 0 var(--sticker-ink);
+  --shadow-on-sticker: 4px 4px 0 var(--sticker-ink);
+
+  /* trait stickers landing in the mobile grid */
+  --animate-pop-in: pop-in 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  /* selected language box tilting into place after a language switch */
+  --animate-lang-pop: lang-pop 0.22s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+  @keyframes lang-pop {
+    from {
+      rotate: 0deg;
+      scale: 1;
+      box-shadow: 3px 3px 0 var(--shadow-ink);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(-40px) scale(0.6);
+    }
+  }
+
+  /* the sticker pack opening: a quick jiggle (transform, so it stacks with the tilt) */
+  --animate-shake: shake 0.35s ease-in-out;
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translate(0, 0) rotate(0);
+    }
+    20% {
+      transform: translate(-4px, 1px) rotate(-4deg);
+    }
+    40% {
+      transform: translate(4px, -1px) rotate(4deg);
+    }
+    60% {
+      transform: translate(-3px, 0) rotate(-3deg);
+    }
+    80% {
+      transform: translate(3px, 0) rotate(2deg);
+    }
+  }
+
+  /* a little shake; uses `transform`, so it stacks with a sticker's tilt (`rotate`) */
+  --animate-wiggle: wiggle 0.45s ease-in-out;
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    20% {
+      transform: rotate(-5deg);
+    }
+    40% {
+      transform: rotate(4deg);
+    }
+    60% {
+      transform: rotate(-3deg);
+    }
+    80% {
+      transform: rotate(2deg);
+    }
+  }
 }
 
 /* Arabic: Shantell Sans and Inter have no Arabic glyphs, so put the Arabic fonts first */
@@ -108,5 +176,43 @@ html[lang="ar"] {
   }
   a:hover {
     color: var(--link-hover);
+  }
+}
+
+/* Hero highlighter: the mint band draws in like a highlighter pen swiped across the words */
+@layer components {
+  .highlighter {
+    --hl-height: 70%; /* band height: tall enough for dark letters on the dark page */
+    --hl-y: 80%; /* band position: sits low, the bottom edge just under the words */
+    background: linear-gradient(var(--mint), var(--mint)) no-repeat;
+    background-position: 0 var(--hl-y);
+    background-size: 0% var(--hl-height);
+    padding: 0 4px;
+    -webkit-box-decoration-break: clone; /* each wrapped line gets its own band */
+    box-decoration-break: clone;
+    animation: highlighter-draw 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.2s forwards;
+  }
+
+  /* right-to-left languages: swipe from the right */
+  [dir="rtl"] .highlighter {
+    background-position: 100% var(--hl-y);
+  }
+
+  /* already played in this page load, or reduced motion: show it fully drawn */
+  .highlighter-drawn {
+    animation: none;
+    background-size: 100% var(--hl-height);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .highlighter {
+      animation: none;
+      background-size: 100% var(--hl-height);
+    }
+  }
+}
+
+@keyframes highlighter-draw {
+  to {
+    background-size: 100% var(--hl-height);
   }
 }
